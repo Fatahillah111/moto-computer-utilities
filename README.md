@@ -2,18 +2,50 @@
 
 A Windows utility with a graphical interface, built with **PowerShell + WPF** — inspired by
 [Chris Titus Tech's WinUtil](https://github.com/ChrisTitusTech/winutil), reimagined with its own
-tab set, dark mode, and preset files.
+page set, dark mode, and preset files.
 
-Tabs:
+**v1.1.0 ships a redesigned UI** based on the *"MOTO Computer Utilities - Desktop App UI Concept"*
+design (Canva): a dark navy **sidebar navigation** with Segoe MDL2 icons, a new **Dashboard**
+landing page, white rounded cards on a light gray canvas, and a **blue accent** (#1D5FC2 in light
+theme, #3B82F6 in dark theme) replacing the old orange.
 
-| Tab | What it does |
+Pages:
+
+| Page | What it does |
 | --- | --- |
-| **Install** | Install / uninstall ~30 curated apps in bulk through Winget |
-| **Tweaks** | Essential & performance tweaks (telemetry, Copilot, taskbar, power...) with **Apply / Undo** |
-| **Config** | Quick switches: hidden files, file extensions, classic right-click menu, DNS, startup delay |
-| **Updates** | Windows Update policy (Default / Security-only / Disable) + update actions |
+| **Dashboard** | *Scan system* fills the This PC card (device, CPU, RAM, GPU, storage, Windows), System Health score, Protection (Defender + firewall), Windows Update service status, a storage bar, **Quick actions** (Install apps, Clean junk files, Run diagnostics, Review privacy) and a live **Activity log** |
+| **Install & Tweaks** | Install / uninstall ~30 curated apps in bulk through Winget (left) + essential & performance tweaks with **Apply / Undo** (right column) |
+| **Config & Updates** | Quick switches: hidden files, file extensions, classic right-click menu, DNS, startup delay (left) + Windows Update policy and actions (right column) |
 | **Diagnostic Tools** | msinfo32, resmon, eventvwr, SFC, DISM, chkdsk, network diagnostics, battery reports |
-| **Security & Privacy** | Defender scans & status, firewall control, privacy toggles, hardening toggles |
+| **Security & Privacy** | Laptop Security Manager v7.3 engine (see below) |
+
+### Security & Privacy page
+
+The whole tab runs the ported **Laptop Security Manager v7.3** engine in 7 cards:
+
+1. **Status Dashboard &amp; Master PIN Admin** — live A–H security status (Find My Device, wallpaper
+   lock, PC-name lock, account/linked-device lock, anti-tamper + watchdog, auto-login, BitLocker,
+   Master PIN) plus *Refresh Status* and a *Kelola Master PIN* popup (Pasang / Ganti / Lepas,
+   stored as SHA-256 hash in `HKLM:\SOFTWARE\DeviceGuardLock`).
+2. **Identitas Perangkat &amp; Rename OS** — BIOS brand/model/serial read-out and an auto-generated
+   device name (`[MODEL]-[5-digit-serial]-[BRANCH]`, max 20 chars) you can edit and apply.
+3. **Manajemen Akun &amp; Auto-Login** — set admin password, create a Standard User (with or without
+   password), delete protected-listed local accounts, enable/disable auto-login.
+4. **Hardening, Find My Device &amp; Anti-Tampering** — P1 STRICT / P2 FLEX presets over 8 policy
+   categories (FMD, WALL, NAME, ACCT, SYS, TAMPER, WATCHDOG, NOTICE), one-click FMD sync,
+   selective apply, and PIN-protected Unlock All.
+5. **BitLocker Drive C:** — TPM 2.0 / WinRE preflight, enable with auto backup of the 48-digit
+   recovery key, export to a `RecoveryKeys` folder (or a folder you pick).
+6. **1-Click Post-Use Sanitizer** — wipes a signed-out Standard User's personal folders, browser
+   data (Edge/Chrome/Brave/Firefox), temp/recents/recycle bin, and Wi-Fi profiles outside the
+   whitelist.
+7. **Laporan Audit Unit** — exports a print-ready PDF (Edge/Chrome headless, native PDF fallback)
+   and/or TXT audit report into the `Audit Unit` folder.
+
+Sensitive actions (Unlock All, account deletion, auto-login, PIN changes) ask for the **Master
+PIN** in a PasswordBox dialog (max 3 attempts) before running. Place a `Config-Default.ini` next
+to the script to customize defaults (`DefaultStandardUser`, `DeviceNameBranch`, `KeepWifiSSID`,
+`LegalNoticeTitle`, ...).
 
 Extras: light/dark **theme toggle**, **preset export/import** (`.moto` JSON files), hybrid
 elevation (the GUI opens without admin; actions marked `[Admin]` ask you to restart elevated),
@@ -44,7 +76,7 @@ If Windows SmartScreen warns about the download, click *More info → Run anyway
 ## How it works
 
 - All work runs in a **background runspace**; the window never freezes and output streams to
-  the console panel at the bottom.
+  the console panel at the bottom (mirrored in the Dashboard activity log).
 - Tweak rows carry both `Apply` and `Undo` operation lists, so every change is reversible.
 - Windows 11-only actions are skipped automatically on Windows 10 (and vice versa).
 - A **restore point** button lives in *Diagnostic Tools → Maintenance & Repair* — use it before
@@ -78,7 +110,7 @@ LICENSE                       MIT
 ## Releasing
 
 ```powershell
-.\scripts\moto-release.ps1 -Tag v1.0.1 -Owner Fatahillah111 -Repo moto-computer-utilities
+.\scripts\moto-release.ps1 -Tag v1.1.0 -Owner Fatahillah111 -Repo moto-computer-utilities
 ```
 
 Requires the [GitHub CLI](https://cli.github.com/) (`gh auth login` once).
