@@ -32,7 +32,7 @@ if (-not (Test-Path -LiteralPath $packagePath)) {
 
 Copy-Item -LiteralPath $entryPoint -Destination $packagePath -Force
 
-foreach ($name in @('README.md', 'LICENSE', 'Config-Default.ini')) {
+foreach ($name in @('README.md', 'LICENSE', 'Config-Default.ini', 'Run-MOTO.cmd')) {
     $source = Join-Path $repoRoot $name
     if (Test-Path -LiteralPath $source -PathType Leaf) {
         Copy-Item -LiteralPath $source -Destination $packagePath -Force
