@@ -1,0 +1,45 @@
+{
+  "Browsers": [
+    { "Name": "Google Chrome", "Id": "Google.Chrome", "Desc": "Fast web browser by Google" },
+    { "Name": "Mozilla Firefox", "Id": "Mozilla.Firefox", "Desc": "Open-source web browser by Mozilla" },
+    { "Name": "Brave", "Id": "Brave.Brave", "Desc": "Privacy-focused browser with built-in adblock" },
+    { "Name": "Vivaldi", "Id": "Vivaldi.Vivaldi", "Desc": "Highly customizable browser" }
+  ],
+  "Utilities": [
+    { "Name": "7-Zip", "Id": "7zip.7zip", "Desc": "Free file archiver with high compression" },
+    { "Name": "PowerToys", "Id": "Microsoft.PowerToys", "Desc": "Microsoft power-user tools (FancyZones, etc.)" },
+    { "Name": "Everything", "Id": "voidtools.Everything", "Desc": "Instant filename search" },
+    { "Name": "ShareX", "Id": "ShareX.ShareX", "Desc": "Screenshot capture and sharing" },
+    { "Name": "qBittorrent", "Id": "qBittorrent.qBittorrent", "Desc": "Free BitTorrent client" },
+    { "Name": "Notepad++", "Id": "Notepad++.Notepad++", "Desc": "Lightweight source code editor" }
+  ],
+  "Development": [
+    { "Name": "Visual Studio Code", "Id": "Microsoft.VisualStudioCode", "Desc": "Code editor by Microsoft" },
+    { "Name": "Git", "Id": "Git.Git", "Desc": "Distributed version control" },
+    { "Name": "Windows Terminal", "Id": "Microsoft.WindowsTerminal", "Desc": "Modern multi-tab terminal" },
+    { "Name": "Python 3.12", "Id": "Python.Python.3.12", "Desc": "Python runtime" },
+    { "Name": "Node.js LTS", "Id": "OpenJS.NodeJS.LTS", "Desc": "JavaScript runtime (LTS)" }
+  ],
+  "Productivity": [
+    { "Name": "LibreOffice", "Id": "TheDocumentFoundation.LibreOffice", "Desc": "Free office suite" },
+    { "Name": "Notion", "Id": "Notion.Notion", "Desc": "All-in-one workspace and notes" },
+    { "Name": "Obsidian", "Id": "Obsidian.Obsidian", "Desc": "Markdown knowledge base" },
+    { "Name": "Zoom", "Id": "Zoom.Zoom", "Desc": "Video meetings and chat" },
+    { "Name": "Slack", "Id": "Slack.Slack", "Desc": "Team chat and collaboration" },
+    { "Name": "Discord", "Id": "Discord.Discord", "Desc": "Voice, video and text chat" }
+  ],
+  "Multimedia": [
+    { "Name": "VLC", "Id": "VideoLAN.VLC", "Desc": "Plays nearly every media format" },
+    { "Name": "Spotify", "Id": "Spotify.Spotify", "Desc": "Music and podcast streaming" },
+    { "Name": "Audacity", "Id": "Audacity.Audacity", "Desc": "Audio editor and recorder" },
+    { "Name": "GIMP", "Id": "GIMP.GIMP", "Desc": "Image editor and retouching" }
+  ],
+  "Games": [
+    { "Name": "Steam", "Id": "Valve.Steam", "Desc": "Game store and launcher" },
+    { "Name": "GOG Galaxy", "Id": "GOG.Galaxy", "Desc": "DRM-free game launcher" }
+  ],
+  "Security Tools": [
+    { "Name": "KeePassXC", "Id": "KeePassXC.KeePassXC", "Desc": "Password manager with local vault" },
+    { "Name": "Malwarebytes", "Id": "Malwarebytes.Malwarebytes", "Desc": "On-demand malware scanner" }
+  ]
+}
